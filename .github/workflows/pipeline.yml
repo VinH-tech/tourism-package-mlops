@@ -107,6 +107,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add tourism_project/deployment/best_tourism_model_v1.joblib   # path to the saved model file
+          git add tourism_project/deployment/model_report.json              # run ID, source commit, scores
           git commit -m "Add trained model [skip ci]" || echo "No changes to commit"
           git pull --rebase origin main   # pick up any commits pushed while training ran
           git push origin HEAD:main

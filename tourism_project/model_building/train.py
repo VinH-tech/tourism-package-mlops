@@ -9,10 +9,13 @@ Model Training with Experiment Tracking
 4. Evaluate the best model and apply a quality gate: if it is not good
    enough the script fails, so the workflow never commits a weak model.
 5. Save the best pipeline to tourism_project/deployment/ for the workflow
-   to commit into the repository (the Streamlit app loads it from there).
+   to commit into the repository (the Streamlit app loads it from there),
+   plus a small model report (run ID, source commit, scores).
 """
+import json
 import os
 import sys
+from datetime import datetime, timezone
 
 import joblib
 import mlflow
@@ -31,6 +34,7 @@ TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
 EXPERIMENT_NAME = "tourism-package-prediction"
 MODEL_DIR = "tourism_project/deployment"
 MODEL_PATH = os.path.join(MODEL_DIR, "best_tourism_model_v1.joblib")
+REPORT_PATH = os.path.join(MODEL_DIR, "model_report.json")
 
 # Probability above which a customer is flagged as a likely buyer.
 # Slightly below 0.5 because missing a real buyer costs more than one
@@ -164,3 +168,21 @@ with mlflow.start_run(run_name="xgb-gridsearch") as parent_run:
     mlflow.log_artifact(MODEL_PATH, artifact_path="model")
     print(f"Best model saved to {MODEL_PATH}")
     print(f"MLflow run id: {parent_run.info.run_id}")
+
+    # Model report: which run produced this model, from which code, and how
+    # well it scored. It changes on every run, so the pipeline always commits
+    # a record of the latest training even when the model file is identical.
+    report = {
+        "trained_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "mlflow_run_id": parent_run.info.run_id,
+        "source_commit": os.getenv("GITHUB_SHA", "local run"),
+        "model_file": os.path.basename(MODEL_PATH),
+        "classification_threshold": CLASSIFICATION_THRESHOLD,
+        "best_params": best_params,
+        "best_cv_f1": round(float(grid_search.best_score_), 4),
+        "test_metrics": {k: round(float(v), 4) for k, v in test_metrics.items()},
+    }
+    with open(REPORT_PATH, "w") as f:
+        json.dump(report, f, indent=2, default=str)
+    mlflow.log_artifact(REPORT_PATH, artifact_path="model")
+    print(f"Model report saved to {REPORT_PATH}")

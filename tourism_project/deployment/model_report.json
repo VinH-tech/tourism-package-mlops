@@ -1,0 +1,22 @@
+{
+  "trained_at_utc": "2026-12-19 08:45:39",
+  "mlflow_run_id": "dc6c7ae8bbdb41dbbaed42040613b2fd",
+  "source_commit": "local run",
+  "model_file": "best_tourism_model_v1.joblib",
+  "classification_threshold": 0.45,
+  "best_params": {
+    "colsample_bytree": 0.6,
+    "learning_rate": 0.1,
+    "max_depth": 7,
+    "n_estimators": 200,
+    "reg_lambda": 1
+  },
+  "best_cv_f1": 0.7941,
+  "test_metrics": {
+    "test_accuracy": 0.9427,
+    "test_precision": 0.8707,
+    "test_recall": 0.8258,
+    "test_f1": 0.8477,
+    "test_roc_auc": 0.961
+  }
+}

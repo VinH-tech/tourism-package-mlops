@@ -52,9 +52,9 @@ with col2:
     number_of_trips = st.number_input(
         "Average trips per year", min_value=0, max_value=50, value=3)
     number_of_person_visiting = st.number_input(
-        "People travelling with customer", min_value=1, max_value=10, value=3)
+        "People traveling with customer", min_value=1, max_value=10, value=3)
     number_of_children_visiting = st.number_input(
-        "Children under 5 travelling", min_value=0, max_value=10, value=1)
+        "Children under 5 traveling", min_value=0, max_value=10, value=1)
     preferred_property_star = st.selectbox("Preferred hotel rating", [3, 4, 5])
 
 st.subheader("Sales interaction")

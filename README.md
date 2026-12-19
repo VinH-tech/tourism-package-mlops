@@ -2,7 +2,7 @@
 
 "Visit with Us" wants to know which customers are likely to buy its new Wellness Tourism Package *before* the sales team picks up the phone. This repo holds the full answer: a model that scores each customer, a GitHub Actions pipeline that rebuilds it on every push, and a Streamlit app that serves it.
 
-**Live app:** `<add your Streamlit link here>`
+**Live app:** https://tourism-package-predictor-vh.streamlit.app
 
 ## How it works
 
@@ -39,6 +39,7 @@ tourism_project/
     app.py                            Streamlit app
     requirements.txt                  app dependencies (pinned)
     best_tourism_model_v1.joblib      model committed by the pipeline
+    model_report.json                 run ID, source commit and scores for that model
   tests/test_app.py                   app smoke test run before each commit
   requirements.txt                    pipeline dependencies (pinned)
 ```
