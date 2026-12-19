@@ -1,7 +1,7 @@
 {
-  "trained_at_utc": "2026-12-19 08:45:39",
-  "mlflow_run_id": "dc6c7ae8bbdb41dbbaed42040613b2fd",
-  "source_commit": "local run",
+  "trained_at_utc": "2026-12-19 08:49:27",
+  "mlflow_run_id": "dbca9a43c29e4e04b878797088def6f5",
+  "source_commit": "7d5b3d779b7c45d1d483b8dadb9132416e4f4372",
   "model_file": "best_tourism_model_v1.joblib",
   "classification_threshold": 0.45,
   "best_params": {
